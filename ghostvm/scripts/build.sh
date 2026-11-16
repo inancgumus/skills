@@ -23,7 +23,7 @@ while [ $# -gt 0 ]; do
     --name) name="$2"; shift 2;;
     --plist) plist="$2"; shift 2;;
     --then) then_="$2"; shift 2;;
-    --release) conf=release; shift;;
+    --release) conf=release; echo "vmx build: hint: release builds take several times longer and look the same on screen. Use --release only to measure speed, and never measure speed in the VM." >&2; shift;;
     --filter) filter="$2"; shift 2;;
     --all) all=1; shift;;
     -*) die "unknown option $1";;

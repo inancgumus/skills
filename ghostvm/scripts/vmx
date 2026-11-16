@@ -129,7 +129,7 @@ if [ -n "$pid" ]; then
     # Still running after 1 s: an app with no Quit menu item ignores Cmd-Q, so stop it now instead of waiting 5 s.
     [ $i = 20 ] && [ -n "$n" ] && T 5 $A snapshot --app "$n" --surface menubar 2>/dev/null | /usr/bin/jq -e ".ok == true and ([.. | objects | select(((.name? // \"\") | test(\"^Quit\")) or (.native_id?.value? == \"terminate:\"))] | length == 0)" >/dev/null 2>&1 && {
       echo "vmx: $1 has no Quit menu item, so Cmd-Q cannot quit it. It was stopped." >&2; /usr/bin/pkill -x "$1"; i=101; }
-    [ $i = 100 ] && { echo "vmx: $1 did not quit on Cmd-Q in 5 s (a dialog may be open), so it was stopped." >&2; /usr/bin/pkill -x "$1"; }
+    [ $i = 100 ] && { echo "vmx: $1 did not quit on Cmd-Q in 5 s (a dialog may be open), so it was stopped. hint: that costs 5 s on every job. If your film leaves a sheet, popover or dialog open, end it with the action key escape." >&2; /usr/bin/pkill -x "$1"; }
     [ $i = 140 ] && /usr/bin/pkill -9 -x "$1"
     [ $i -gt 200 ] && { echo "the old $1 does not quit"; exit 1; }
     /bin/sleep 0.05; done
@@ -140,6 +140,7 @@ job)
   # vmx job '<host shell lines that use $S>': run several vmx calls as one, with the guest held for all of them.
   [ -n "$2" ] || { echo "usage: vmx job '<host shell lines that use \$S>'" >&2; exit 2; }
   t1=$(date +%s)
+  case "$2" in *sleep*) echo "vmx: hint: no sleep is needed in a job. \$S app waits for the window, and every film action waits for the screen to settle." >&2;; esac
   S="$here/vmx" VM="$vm" VMX_SCOPE=job /usr/bin/perl -e 'alarm shift; exec @ARGV' 540 /bin/sh -c "$2"; rc=$?
   [ $rc = 142 ] && echo "vmx: the job ran past 540 s and was stopped." >&2
   echo "vmx: job exit $rc after $(( $(date +%s) - t1 )) s. The guest is free for other agents now: they may quit or replace your app. Start your next job with \$S app." >&2

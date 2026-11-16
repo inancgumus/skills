@@ -107,7 +107,7 @@ S0=\$(ms); while ! /usr/bin/grep -q '^recording' \$G/log 2>/dev/null; do
   [ \$(( \$(ms) - S0 )) -gt 10000 ] && fail 'film: the recorder did not start in 10 s:'
   /bin/sleep 0.05; done
 T0=\$(/usr/bin/awk '/^recording/{print \$2}' \$G/log)
-act() { n=\$1; shift; e=\$(/usr/bin/perl -MTime::HiRes=time -e 'printf \"%.3f\", time'); s=\$(( \$(ms) - T0 )); /bin/rm -f \$G/done; (\"\$@\" > /dev/null 2>&1; /usr/bin/touch \$G/done) & R=\$(/usr/bin/perl \$G/settle.pl \$T \$e \$T0 \$G/done); wait; echo \"\$s ms: \$n | \$R\" >> \$G/times; case \$R in NO*|*STILL*) echo \"film: warning: \$n: \$R\";; esac; }
+act() { n=\$1; shift; e=\$(/usr/bin/perl -MTime::HiRes=time -e 'printf \"%.3f\", time'); s=\$(( \$(ms) - T0 )); /bin/rm -f \$G/done; (\"\$@\" > /dev/null 2>&1; /usr/bin/touch \$G/done) & R=\$(/usr/bin/perl \$G/settle.pl \$T \$e \$T0 \$G/done); wait; echo \"\$s ms: \$n | \$R\" >> \$G/times; case \$R in NO*|*STILL*) echo \"film: warning: \$n: \$R\";; esac; case \$n:\$R in key*:NO*) echo \"film: hint: a key goes to whatever has focus. If you expected a change, click the target with xy first. If nothing should change, ignore this.\";; xy*:NO*) echo \"film: hint: if you expected a change, the point missed. Take a shot in a new job and read the point off it.\";; esac; }
 miss() { echo \"\$(( \$(ms) - T0 )) ms: \$1 | NOT CLICKED: \$2\" >> \$G/times; echo \"film: warning: \$1: not clicked: \$2. Run vmx ui for the names on screen.\"; }
 /bin/sleep 0.3
 $steps
@@ -161,3 +161,4 @@ if lastframe "$out" "$out.png"; then last=" Last frame: $out.png."; else last=" 
 frames=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets,width,height -of csv=p=0 "$out" 2>/dev/null)
 echo "film: $out ($frames: width,height,frames), area $area in screen points.$last What each action did (also in $out.times.txt):"
 cat "$out.times.txt"
+echo "film: hint: look at the motion with \$S frames $out [--from MS --to MS], and measure colours with \$S pixels $out X,Y. They are faster than ffmpeg or a script of your own."
