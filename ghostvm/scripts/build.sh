@@ -93,7 +93,8 @@ EOF
     sign=$(security find-identity -p codesigning -v 2>/dev/null | sed -n 's/.*"\(Apple Development[^"]*\)".*/\1/p' | head -1)
     codesign --force --sign "${sign:--}" --identifier "$id" "$out" 2>"$tmp" || { cat "$tmp" >&2; echo "vmx build: signing failed" >&2; exit 1; }
   fi
-  echo "built $out ($conf) in $(waited). Next: \$S job '\$S app $out ... && \$S film ...'";;
+  echo "built $out ($conf) in $(waited). Next: \$S job '\$S app $out ... && \$S film ...'"
+  . "$(dirname "$0")/rounds.sh"; rounds build "$out";;
 test)
   [ -n "$filter" ] || [ -n "$all" ] || die "pass --filter NAME to run the tests for the code you changed, or --all to run the whole suite once, at the end"
   [ -n "$filter" ] && [ -n "$all" ] && die "pass --filter or --all, not both"

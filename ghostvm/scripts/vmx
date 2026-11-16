@@ -143,6 +143,7 @@ job)
   S="$here/vmx" VM="$vm" VMX_SCOPE=job /usr/bin/perl -e 'alarm shift; exec @ARGV' 540 /bin/sh -c "$2"; rc=$?
   [ $rc = 142 ] && echo "vmx: the job ran past 540 s and was stopped." >&2
   echo "vmx: job exit $rc after $(( $(date +%s) - t1 )) s. The guest is free for other agents now: they may quit or replace your app. Start your next job with \$S app." >&2
+  . "$here/rounds.sh"; rounds job "$(printf '%s' "$2" | /usr/bin/grep -o -E 'app +"?[^ "]+[.]app' | /usr/bin/head -1 | /usr/bin/sed -E 's/^app +"?//')"
   exit $rc;;
 lease)
   # vmx lease: keep the guest for yourself across calls, to look before you decide. VMX_LEASE=<token> vmx lease end: give it back.
