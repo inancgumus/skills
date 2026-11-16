@@ -189,7 +189,7 @@ $S build <project-dir> --scheme <scheme> <out.app>                              
 $S test <project-dir> --filter <TestName>     # while you work;  --all once at the end
 ```
 
-   Each prints only errors, then one line with the time spent and the time spent waiting for the lock. Lines with `hint:` name a faster way to do what you just did, so follow them. For example, from the third build or guest job on the same `.app` within 20 minutes, `$S build` and `$S job` print a hint. When you see it, stop rebuilding: find the fix in your scratchpad (a small script, a copy of the code, or `$S test --filter`), then build the app once to confirm.
+   Each prints only errors, then one line with the time spent and the time spent waiting for the lock. Lines with `hint:` name a faster way to do what you just did, so follow them. For example, from the third build or the sixth guest job on the same `.app` within 20 minutes, `$S build` and `$S job` print a hint. When you see it, stop rebuilding: find the fix in your scratchpad (a small script, a copy of the code, or `$S test --filter`), then build the app once to confirm.
 2. In one job, copy any data file the app reads, install and launch the app (about 4 s), and film or `shot` it, using the name `app` printed:
 
 ```sh
