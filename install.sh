@@ -4,7 +4,7 @@
 #
 # Usage:
 #   ./install.sh          # symlink all skills
-#   ./install.sh slack    # symlink only "slack"
+#   ./install.sh flowchart # symlink only "flowchart"
 
 set -euo pipefail
 

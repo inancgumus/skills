@@ -6,7 +6,6 @@ Agent skills for the [open agent skills ecosystem](https://agentskills.io).
 
 | Skill | Description |
 |-------|-------------|
-| [slack](slack/) | Read, navigate, search, and send messages in Slack via the desktop app |
 | [handoff](handoff/) | Write or load a HANDOFF.md to preserve and restore session state across agent sessions |
 | [learnings](learnings/) | Add new reusable lessons from a completed agent session without duplicating existing guidance |
 | [designdoc](designdoc/) | Write or rewrite technical design docs, RFCs, and proposals for cold readers |
@@ -17,9 +16,8 @@ Agent skills for the [open agent skills ecosystem](https://agentskills.io).
 | [git-issue](git-issue/) | Write and file GitHub issues, bug reports and proposals alike, as a case a maintainer will act on |
 | [git-split](git-split/) | Split big commits into smaller, atomic ones |
 | [gh-review-reqs](gh-review-reqs/) | List open GitHub PRs that need your review attention, across all repos |
-| [heartbeat](heartbeat/) | Per-person summary of what each team member worked on over a window, from GitHub, Slack, and Google Workspace |
-| [claude-sessions](claude-sessions/) | List recent Claude Code sessions and resume them in new iTerm tabs |
-| [writing-style](writing-style/) | Write prose like an experienced engineer talking to another engineer |
+| [dev](dev/) | Step-by-step guide through software work: align, design, plan, build, hunt, review, ship |
+| [git-commit](git-commit/) | Write commit messages, create commits, and rewrite Git history safely |
 | [write](write/) | Write and rewrite prose without AI tells: judge, rewrite, and flag against a rubric without changing meaning |
 | [ghostvm](ghostvm/) | Run commands and drive apps inside a macOS VM with GhostVM (`vmctl`) and agent-desktop |
 | [extract-skill](extract-skill/) | Mine past agent session logs (Claude Code, Codex, opencode, pi) and write a skill from how agents really used a tool |
@@ -31,7 +29,7 @@ Agent skills for the [open agent skills ecosystem](https://agentskills.io).
 npx skills add inancgumus/skills
 
 # Install a specific skill
-npx skills add inancgumus/skills --skill slack
+npx skills add inancgumus/skills --skill flowchart
 ```
 
 ## Development
