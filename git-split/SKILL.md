@@ -27,7 +27,8 @@ must go to different commits.
 - Each commit is as close to its parent outside the behavior being changed.
 - Do not rename stable symbols, rewrite comments, reformat code, reorder or move
   nearby code around unless that change is required for the commit's purpose.
-- Every commit must pass the repo's formatter, linter, and tests on its own.
+- Every commit must pass the repo's formatter, linter, and tests on its own. You
+  can relax the linter rule for "unused" warnings; that's fine.
 - Shared helpers and test scaffolding are part of the feature boundary.
   Do not introduce future-only seams early just because they are convenient.
 - Avoid convenience cleanup. If a change does not help the current commit's
