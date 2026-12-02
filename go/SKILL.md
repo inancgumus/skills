@@ -15,6 +15,9 @@ Never use outdated patterns when a modern alternative exists.
 
 - Generic methods: methods declare their own type parameters: `func (r *Rand) N[Int intType](n Int) Int`; not allowed on interface methods
 - Struct literal keys accept any field selector, not just top-level field names
+- Function type inference applies wherever a generic function is assigned to or converted to a function type: no explicit type arguments needed
+- `time.Timer`/`time.Ticker` channels are always unbuffered (synchronous): `asynctimerchan` GODEBUG removed
+- `goroutineleak` profile in `runtime/pprof` (and `/debug/pprof/goroutineleak`) is GA: reports goroutines blocked forever on unreachable channels/mutexes
 - `encoding/json/v2`: strict rewrite; rejects invalid UTF-8 and duplicate object names; `Marshal`/`Unmarshal`, `MarshalWrite`/`UnmarshalRead` for streams, `MarshalEncode`/`UnmarshalDecode` for `jsontext`; all take variadic `Options`
 - `encoding/json` v1 now backed by v2: same behavior, error text differs
 - `encoding/json/jsontext`: JSON syntax layer: `Encoder`, `Decoder`, `Token`, `Value`
@@ -32,11 +35,19 @@ Never use outdated patterns when a modern alternative exists.
 
 ## Go 1.26 (Feb 2026)
 
-- `new(expr)`: accepts an expression, type inferred: `p := new(42)` gives `*int`
+- `new(expr)`: accepts an expression, type inferred: `p := new(42)` gives `*int`; useful for optional pointer fields
+- Generic types may refer to themselves in their own type parameter list: `type Adder[A Adder[A]] interface{ Add(A) A }`
 - `errors.AsType[T](err)`: generic `errors.As`; replaces `errors.As(err, &target)` with type inference
 - `slog.NewMultiHandler(h1, h2, ...)`: fan-out logging to multiple handlers
 - `(*bytes.Buffer).Peek(n)`: view next n bytes without advancing
-- `time.Timer` channels are always unbuffered (synchronous): behavior change from prior versions
+- `reflect.Type.Fields()/Methods()/Ins()/Outs()`, `reflect.Value.Fields()/Methods()`: iterators; replace `NumField`/`Field(i)` loops
+- `t.ArtifactDir()` (also `b`, `f`): directory for test output files; kept under `-outputdir` with `go test -artifacts`
+- `os/signal.NotifyContext`: context is canceled with a cause naming the received signal
+- `net.Dialer.DialTCP/DialUDP/DialIP/DialUnix`: typed dials with a `context.Context`
+- `httputil.ReverseProxy.Rewrite`: use instead of the deprecated `Director`
+- `netip.Prefix.Compare`: three-way comparison
+- `crypto/hpke`: Hybrid Public Key Encryption (RFC 9180)
+- `crypto/*` ignore the `random` argument of key generation and signing: use `testing/cryptotest.SetGlobalRandom` for deterministic tests
 
 ## Go 1.25 (Aug 2025)
 
