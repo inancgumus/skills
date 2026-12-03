@@ -5,9 +5,6 @@ description: Use to capture learnings from this session
 
 # Learnings
 
-Read `~/.agents/docs/learnings.md` in full before reviewing the session.
-`learnings.md` MUST only be updated for engineering principles and decisions.
-
 If the `write` skill is available, read its `SKILL.md` in full and use it to revise candidate lessons before writing them.
 
 Review the complete session, with extra attention to mistakes, rejected approaches, repeated corrections, and the final accepted result. Extract only lessons that would change how a clean-slate agent handles future work.
